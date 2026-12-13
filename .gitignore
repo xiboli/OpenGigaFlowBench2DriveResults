@@ -1,0 +1,9 @@
+/.venv/
+/CaRL/
+/runs/
+*.pt
+*.so
+*.o
+__pycache__/
+*.pyc
+/OpenGigaFlow/weights/*/eval/

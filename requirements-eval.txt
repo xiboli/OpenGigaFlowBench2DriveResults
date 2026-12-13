@@ -1,0 +1,23 @@
+# Inference on Linux, CPython 3.10. Install PyTorch separately for the intended GPU.
+setuptools==80.10.2
+wheel
+numpy==1.26.4
+carla==0.9.15
+dictor==0.1.12
+ephem==4.1.5
+networkx==3.4.2
+opencv-python==4.6.0.66
+py-trees==0.8.3
+pygame==2.6.0
+scipy==1.14.1
+shapely==2.0.4
+simple-watchdog-timer==0.1.1
+transforms3d==0.4.1
+xmlschema==1.0.18
+pyyaml
+tabulate
+psutil
+pexpect
+six
+requests
+matplotlib<3.11
