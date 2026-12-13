@@ -1,0 +1,675 @@
+{
+    "_checkpoint": {
+        "global_record": {
+            "index": -1,
+            "route_id": -1,
+            "status": "Failed",
+            "infractions": {
+                "collisions_layout": 0.89,
+                "collisions_pedestrian": 0.0,
+                "collisions_vehicle": 0.0,
+                "red_light": 0.0,
+                "stop_infraction": 0.0,
+                "outside_route_lanes": 0.0,
+                "min_speed_infractions": 176.29,
+                "yield_emergency_vehicle_infractions": 0.0,
+                "scenario_timeouts": 0.0,
+                "route_dev": 0.0,
+                "vehicle_blocked": 0.0,
+                "route_timeout": 0.0
+            },
+            "scores_mean": {
+                "score_composed": 92.911091,
+                "score_route": 93.989091,
+                "score_penalty": 0.968182
+            },
+            "scores_std_dev": {
+                "score_composed": 23.511,
+                "score_route": 19.936,
+                "score_penalty": 0.106
+            },
+            "meta": {
+                "total_length": 1216.756,
+                "duration_game": 557.7,
+                "duration_system": 195.776,
+                "exceptions": [
+                    [
+                        "RouteScenario_24795_rep0",
+                        3,
+                        "Failed - User interrupted"
+                    ]
+                ]
+            }
+        },
+        "progress": [
+            11,
+            11
+        ],
+        "records": [
+            {
+                "index": 0,
+                "route_id": "RouteScenario_24240_rep0",
+                "scenario_name": "Accident_1",
+                "weather_id": "23",
+                "save_name": "RouteScenario_24240_rep0_Town10HD_Accident_1_23_12_13_16_52_13",
+                "status": "Completed",
+                "num_infractions": 19,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 17.04% of the surrounding traffic's one",
+                        "Average speed is 23.64% of the surrounding traffic's one",
+                        "Average speed is 29.06% of the surrounding traffic's one",
+                        "Average speed is 101.04% of the surrounding traffic's one",
+                        "Average speed is 135.14% of the surrounding traffic's one",
+                        "Average speed is 132.88% of the surrounding traffic's one",
+                        "Average speed is 112.37% of the surrounding traffic's one",
+                        "Average speed is 123.12% of the surrounding traffic's one",
+                        "Average speed is 136.1% of the surrounding traffic's one",
+                        "Average speed is 129.33% of the surrounding traffic's one",
+                        "Average speed is 119.32% of the surrounding traffic's one",
+                        "Average speed is 120.41% of the surrounding traffic's one",
+                        "Average speed is 114.04% of the surrounding traffic's one",
+                        "Average speed is 144.81% of the surrounding traffic's one",
+                        "Average speed is 118.57% of the surrounding traffic's one",
+                        "Average speed is 89.71% of the surrounding traffic's one",
+                        "Average speed is 56.29% of the surrounding traffic's one",
+                        "Average speed is 86.16% of the surrounding traffic's one",
+                        "Average speed is 86.16% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 100.3,
+                    "duration_game": 31.1,
+                    "duration_system": 19.103
+                },
+                "town_name": "Town10HD"
+            },
+            {
+                "index": 1,
+                "route_id": "RouteScenario_25857_rep0",
+                "scenario_name": "AccidentTwoWays_1",
+                "weather_id": "5",
+                "save_name": "RouteScenario_25857_rep0_Town05_AccidentTwoWays_1_5_12_13_16_52_38",
+                "status": "Completed",
+                "num_infractions": 18,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 23.4% of the surrounding traffic's one",
+                        "Average speed is 68.5% of the surrounding traffic's one",
+                        "Average speed is 126.17% of the surrounding traffic's one",
+                        "Average speed is 116.16% of the surrounding traffic's one",
+                        "Average speed is 109.25% of the surrounding traffic's one",
+                        "Average speed is 115.18% of the surrounding traffic's one",
+                        "Average speed is 69.21% of the surrounding traffic's one",
+                        "Average speed is 56.99% of the surrounding traffic's one",
+                        "Average speed is 167.09% of the surrounding traffic's one",
+                        "Average speed is 137.34% of the surrounding traffic's one",
+                        "Average speed is 152.59% of the surrounding traffic's one",
+                        "Average speed is 286.38% of the surrounding traffic's one",
+                        "Average speed is 187.61% of the surrounding traffic's one",
+                        "Average speed is 200.57% of the surrounding traffic's one",
+                        "Average speed is 238.13% of the surrounding traffic's one",
+                        "Average speed is 161.05% of the surrounding traffic's one",
+                        "Average speed is 157.36% of the surrounding traffic's one",
+                        "Average speed is 157.36% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 129.43,
+                    "duration_game": 42.0,
+                    "duration_system": 12.062
+                },
+                "town_name": "Town05"
+            },
+            {
+                "index": 2,
+                "route_id": "RouteScenario_27494_rep0",
+                "scenario_name": "BlockedIntersection_1",
+                "weather_id": "9",
+                "save_name": "RouteScenario_27494_rep0_Town04_BlockedIntersection_1_9_12_13_16_52_56",
+                "status": "Completed",
+                "num_infractions": 17,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 18.47% of the surrounding traffic's one",
+                        "Average speed is 55.0% of the surrounding traffic's one",
+                        "Average speed is 133.88% of the surrounding traffic's one",
+                        "Average speed is 154.79% of the surrounding traffic's one",
+                        "Average speed is 12.48% of the surrounding traffic's one",
+                        "Average speed is 567.08% of the surrounding traffic's one",
+                        "Average speed is 600.82% of the surrounding traffic's one",
+                        "Average speed is 343.76% of the surrounding traffic's one",
+                        "Average speed is 248.58% of the surrounding traffic's one",
+                        "Average speed is 85.2% of the surrounding traffic's one",
+                        "Average speed is 319.21% of the surrounding traffic's one",
+                        "Average speed is 185.51% of the surrounding traffic's one",
+                        "Average speed is 164.31% of the surrounding traffic's one",
+                        "Average speed is 101.11% of the surrounding traffic's one",
+                        "Average speed is 94.28% of the surrounding traffic's one",
+                        "Average speed is 61.19% of the surrounding traffic's one",
+                        "Average speed is 61.19% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 86.177,
+                    "duration_game": 83.15,
+                    "duration_system": 36.261
+                },
+                "town_name": "Town04"
+            },
+            {
+                "index": 3,
+                "route_id": "RouteScenario_24795_rep0",
+                "scenario_name": "ConstructionObstacle_1",
+                "weather_id": "0",
+                "save_name": "RouteScenario_24795_rep0_Town04_ConstructionObstacle_1_0_12_13_16_53_37",
+                "status": "Failed - User interrupted",
+                "num_infractions": 7,
+                "infractions": {
+                    "collisions_layout": [
+                        "Agent collided against object with type=static.prop.trafficwarning and id=575 at (x=-375.118, y=427.288, z=-0.004)"
+                    ],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 10.24% of the surrounding traffic's one",
+                        "Average speed is 32.57% of the surrounding traffic's one",
+                        "Average speed is 66.42% of the surrounding traffic's one",
+                        "Average speed is 104.34% of the surrounding traffic's one",
+                        "Average speed is 85.72% of the surrounding traffic's one",
+                        "Average speed is 92.74% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 33.88,
+                    "score_penalty": 0.65,
+                    "score_composed": 22.022
+                },
+                "meta": {
+                    "route_length": 141.573,
+                    "duration_game": 31.7,
+                    "duration_system": 11.011
+                },
+                "town_name": "Town04"
+            },
+            {
+                "index": 4,
+                "route_id": "RouteScenario_25955_rep0",
+                "scenario_name": "HazardAtSideLaneTwoWays_1",
+                "weather_id": "11",
+                "save_name": "RouteScenario_25955_rep0_Town05_HazardAtSideLaneTwoWays_1_11_12_13_17_02_36",
+                "status": "Completed",
+                "num_infractions": 20,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 25.73% of the surrounding traffic's one",
+                        "Average speed is 50.91% of the surrounding traffic's one",
+                        "Average speed is 96.05% of the surrounding traffic's one",
+                        "Average speed is 101.59% of the surrounding traffic's one",
+                        "Average speed is 110.62% of the surrounding traffic's one",
+                        "Average speed is 100.47% of the surrounding traffic's one",
+                        "Average speed is 119.66% of the surrounding traffic's one",
+                        "Average speed is 145.84% of the surrounding traffic's one",
+                        "Average speed is 127.82% of the surrounding traffic's one",
+                        "Average speed is 157.79% of the surrounding traffic's one",
+                        "Average speed is 136.93% of the surrounding traffic's one",
+                        "Average speed is 153.51% of the surrounding traffic's one",
+                        "Average speed is 121.75% of the surrounding traffic's one",
+                        "Average speed is 96.88% of the surrounding traffic's one",
+                        "Average speed is 99.22% of the surrounding traffic's one",
+                        "Average speed is 128.23% of the surrounding traffic's one",
+                        "Average speed is 120.43% of the surrounding traffic's one",
+                        "Average speed is 99.55% of the surrounding traffic's one",
+                        "Average speed is 104.94% of the surrounding traffic's one",
+                        "Average speed is 104.94% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 135.532,
+                    "duration_game": 45.05,
+                    "duration_system": 15.018
+                },
+                "town_name": "Town05"
+            },
+            {
+                "index": 5,
+                "route_id": "RouteScenario_28087_rep0",
+                "scenario_name": "NonSignalizedJunctionLeftTurnEnterFlow_1",
+                "weather_id": "8",
+                "save_name": "RouteScenario_28087_rep0_Town04_NonSignalizedJunctionLeftTurnEnterFlow_1_8_12_13_17_02_56",
+                "status": "Completed",
+                "num_infractions": 21,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 29.93% of the surrounding traffic's one",
+                        "Average speed is 30.5% of the surrounding traffic's one",
+                        "Average speed is 48.68% of the surrounding traffic's one",
+                        "Average speed is 93.18% of the surrounding traffic's one",
+                        "Average speed is 136.82% of the surrounding traffic's one",
+                        "Average speed is 161.79% of the surrounding traffic's one",
+                        "Average speed is 86.64% of the surrounding traffic's one",
+                        "Average speed is 345.39% of the surrounding traffic's one",
+                        "Average speed is 233.51% of the surrounding traffic's one",
+                        "Average speed is 87.21% of the surrounding traffic's one",
+                        "Average speed is 1428.65% of the surrounding traffic's one",
+                        "Average speed is 1455.21% of the surrounding traffic's one",
+                        "Average speed is 546.06% of the surrounding traffic's one",
+                        "Average speed is 547.84% of the surrounding traffic's one",
+                        "Average speed is 284.24% of the surrounding traffic's one",
+                        "Average speed is 165.38% of the surrounding traffic's one",
+                        "Average speed is 129.38% of the surrounding traffic's one",
+                        "Average speed is 119.74% of the surrounding traffic's one",
+                        "Average speed is 76.16% of the surrounding traffic's one",
+                        "Average speed is 51.9% of the surrounding traffic's one",
+                        "Average speed is 51.9% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 79.155,
+                    "duration_game": 34.15,
+                    "duration_system": 13.026
+                },
+                "town_name": "Town04"
+            },
+            {
+                "index": 6,
+                "route_id": "RouteScenario_24757_rep0",
+                "scenario_name": "ParkedObstacle_1",
+                "weather_id": "9",
+                "save_name": "RouteScenario_24757_rep0_Town06_ParkedObstacle_1_9_12_13_17_03_15",
+                "status": "Completed",
+                "num_infractions": 20,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 19.86% of the surrounding traffic's one",
+                        "Average speed is 29.15% of the surrounding traffic's one",
+                        "Average speed is 60.62% of the surrounding traffic's one",
+                        "Average speed is 80.27% of the surrounding traffic's one",
+                        "Average speed is 64.26% of the surrounding traffic's one",
+                        "Average speed is 52.61% of the surrounding traffic's one",
+                        "Average speed is 75.06% of the surrounding traffic's one",
+                        "Average speed is 99.22% of the surrounding traffic's one",
+                        "Average speed is 121.96% of the surrounding traffic's one",
+                        "Average speed is 128.44% of the surrounding traffic's one",
+                        "Average speed is 126.39% of the surrounding traffic's one",
+                        "Average speed is 126.05% of the surrounding traffic's one",
+                        "Average speed is 121.68% of the surrounding traffic's one",
+                        "Average speed is 116.39% of the surrounding traffic's one",
+                        "Average speed is 104.46% of the surrounding traffic's one",
+                        "Average speed is 81.25% of the surrounding traffic's one",
+                        "Average speed is 82.48% of the surrounding traffic's one",
+                        "Average speed is 44.18% of the surrounding traffic's one",
+                        "Average speed is 33.89% of the surrounding traffic's one",
+                        "Average speed is 33.89% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 133.189,
+                    "duration_game": 30.7,
+                    "duration_system": 16.097
+                },
+                "town_name": "Town06"
+            },
+            {
+                "index": 7,
+                "route_id": "RouteScenario_27515_rep0",
+                "scenario_name": "PedestrianCrossing_1",
+                "weather_id": "7",
+                "save_name": "RouteScenario_27515_rep0_Town03_PedestrianCrossing_1_7_12_13_17_03_36",
+                "status": "Completed",
+                "num_infractions": 18,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 28.62% of the surrounding traffic's one",
+                        "Average speed is 112.55% of the surrounding traffic's one",
+                        "Average speed is 66.59% of the surrounding traffic's one",
+                        "Average speed is 115.5% of the surrounding traffic's one",
+                        "Average speed is 22.32% of the surrounding traffic's one",
+                        "Average speed is 854.5% of the surrounding traffic's one",
+                        "Average speed is 681.95% of the surrounding traffic's one",
+                        "Average speed is 632.45% of the surrounding traffic's one",
+                        "Average speed is 380.97% of the surrounding traffic's one",
+                        "Average speed is 428.31% of the surrounding traffic's one",
+                        "Average speed is 1601.21% of the surrounding traffic's one",
+                        "Average speed is 456.4% of the surrounding traffic's one",
+                        "Average speed is 167.12% of the surrounding traffic's one",
+                        "Average speed is 180.35% of the surrounding traffic's one",
+                        "Average speed is 87.0% of the surrounding traffic's one",
+                        "Average speed is 32.93% of the surrounding traffic's one",
+                        "Average speed is 59.56% of the surrounding traffic's one",
+                        "Average speed is 59.56% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 81.952,
+                    "duration_game": 90.8,
+                    "duration_system": 23.023
+                },
+                "town_name": "Town03"
+            },
+            {
+                "index": 8,
+                "route_id": "RouteScenario_26956_rep0",
+                "scenario_name": "SignalizedJunctionRightTurn_1",
+                "weather_id": "26",
+                "save_name": "RouteScenario_26956_rep0_Town05_SignalizedJunctionRightTurn_1_26_12_13_17_04_04",
+                "status": "Completed",
+                "num_infractions": 20,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 24.11% of the surrounding traffic's one",
+                        "Average speed is 94.33% of the surrounding traffic's one",
+                        "Average speed is 138.17% of the surrounding traffic's one",
+                        "Average speed is 109.97% of the surrounding traffic's one",
+                        "Average speed is 132.8% of the surrounding traffic's one",
+                        "Average speed is 238.58% of the surrounding traffic's one",
+                        "Average speed is 280.98% of the surrounding traffic's one",
+                        "Average speed is 244.94% of the surrounding traffic's one",
+                        "Average speed is 443.09% of the surrounding traffic's one",
+                        "Average speed is 12721.54% of the surrounding traffic's one",
+                        "Average speed is 3250.4% of the surrounding traffic's one",
+                        "Average speed is 5424.9% of the surrounding traffic's one",
+                        "Average speed is 1219.93% of the surrounding traffic's one",
+                        "Average speed is 557.62% of the surrounding traffic's one",
+                        "Average speed is 349.28% of the surrounding traffic's one",
+                        "Average speed is 149.11% of the surrounding traffic's one",
+                        "Average speed is 67.19% of the surrounding traffic's one",
+                        "Average speed is 50.15% of the surrounding traffic's one",
+                        "Average speed is 46.52% of the surrounding traffic's one",
+                        "Average speed is 46.52% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 73.757,
+                    "duration_game": 35.05,
+                    "duration_system": 13.07
+                },
+                "town_name": "Town05"
+            },
+            {
+                "index": 9,
+                "route_id": "RouteScenario_26396_rep0",
+                "scenario_name": "StaticCutIn_1",
+                "weather_id": "15",
+                "save_name": "RouteScenario_26396_rep0_Town05_StaticCutIn_1_15_12_13_17_04_23",
+                "status": "Completed",
+                "num_infractions": 20,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 15.52% of the surrounding traffic's one",
+                        "Average speed is 26.85% of the surrounding traffic's one",
+                        "Average speed is 31.47% of the surrounding traffic's one",
+                        "Average speed is 26.66% of the surrounding traffic's one",
+                        "Average speed is 34.04% of the surrounding traffic's one",
+                        "Average speed is 36.4% of the surrounding traffic's one",
+                        "Average speed is 35.95% of the surrounding traffic's one",
+                        "Average speed is 33.46% of the surrounding traffic's one",
+                        "Average speed is 31.93% of the surrounding traffic's one",
+                        "Average speed is 27.97% of the surrounding traffic's one",
+                        "Average speed is 26.97% of the surrounding traffic's one",
+                        "Average speed is 33.52% of the surrounding traffic's one",
+                        "Average speed is 28.75% of the surrounding traffic's one",
+                        "Average speed is 57.28% of the surrounding traffic's one",
+                        "Average speed is 65.95% of the surrounding traffic's one",
+                        "Average speed is 64.5% of the surrounding traffic's one",
+                        "Average speed is 74.98% of the surrounding traffic's one",
+                        "Average speed is 60.76% of the surrounding traffic's one",
+                        "Average speed is 31.39% of the surrounding traffic's one",
+                        "Average speed is 31.39% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 134.874,
+                    "duration_game": 69.5,
+                    "duration_system": 23.091
+                },
+                "town_name": "Town05"
+            },
+            {
+                "index": 10,
+                "route_id": "RouteScenario_28035_rep0",
+                "scenario_name": "T_Junction_1",
+                "weather_id": "1",
+                "save_name": "RouteScenario_28035_rep0_Town01_T_Junction_1_1_12_13_17_04_51",
+                "status": "Completed",
+                "num_infractions": 19,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 10.77% of the surrounding traffic's one",
+                        "Average speed is 34.28% of the surrounding traffic's one",
+                        "Average speed is 77.27% of the surrounding traffic's one",
+                        "Average speed is 137.81% of the surrounding traffic's one",
+                        "Average speed is 114.48% of the surrounding traffic's one",
+                        "Average speed is 96.75% of the surrounding traffic's one",
+                        "Average speed is 14.68% of the surrounding traffic's one",
+                        "Average speed is 341.23% of the surrounding traffic's one",
+                        "Average speed is 515.16% of the surrounding traffic's one",
+                        "Average speed is 283.28% of the surrounding traffic's one",
+                        "Average speed is 168.45% of the surrounding traffic's one",
+                        "Average speed is 258.95% of the surrounding traffic's one",
+                        "Average speed is 205.63% of the surrounding traffic's one",
+                        "Average speed is 333.66% of the surrounding traffic's one",
+                        "Average speed is 173.58% of the surrounding traffic's one",
+                        "Average speed is 129.5% of the surrounding traffic's one",
+                        "Average speed is 90.7% of the surrounding traffic's one",
+                        "Average speed is 45.24% of the surrounding traffic's one",
+                        "Average speed is 45.24% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 100,
+                    "score_penalty": 1.0,
+                    "score_composed": 100.0
+                },
+                "meta": {
+                    "route_length": 120.817,
+                    "duration_game": 64.5,
+                    "duration_system": 14.014
+                },
+                "town_name": "Town01"
+            }
+        ]
+    },
+    "entry_status": "Finished",
+    "eligible": true,
+    "sensors": [
+        "carla_speedometer"
+    ],
+    "values": [
+        "92.911091",
+        "93.989091",
+        "0.968182",
+        "0.0",
+        "0.0",
+        "0.89",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "176.29"
+    ],
+    "labels": [
+        "Avg. driving score",
+        "Avg. route completion",
+        "Avg. infraction penalty",
+        "Collisions with pedestrians",
+        "Collisions with vehicles",
+        "Collisions with layout",
+        "Red lights infractions",
+        "Stop sign infractions",
+        "Off-road infractions",
+        "Route deviations",
+        "Route timeouts",
+        "Agent blocked",
+        "Yield emergency vehicles infractions",
+        "Scenario timeouts",
+        "Min speed infractions"
+    ]
+}
