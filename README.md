@@ -1,5 +1,7 @@
 # OpenGigaFlow on 11 selected Bench2Drive routes
 
+*Co-created with Cursor and ChatGPT 6.3 Astra.*
+
 **13 December 2026 · CARLA 0.9.15 · MAP track · Local evaluation**
 
 [OpenGigaFlow](https://github.com/OpenGigaflow/OpenGigaflow) completed **10 of 11 routes** across six towns. The mean driving score was **92.91/100**, including the interrupted route. The evaluator recorded all 11 results and marked the global outcome `Failed`.
