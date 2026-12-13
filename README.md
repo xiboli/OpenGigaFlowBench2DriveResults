@@ -6,6 +6,14 @@
 
 This exploratory run covers 11 of the 38 routes in `bench2driveSelected.xml`. The launcher selected routes with locally available town maps and excluded 27 others. The sample is too small and selective for comparisons with full Bench2Drive leaderboard runs.
 
+## Driving demo
+
+[![CARLA aerial view and chase camera in Town05](media/bench2drive-preview.jpg)](https://raw.githubusercontent.com/xiboli/OpenGigaFlowBench2DriveResults/main/media/bench2drive-demo.mp4)
+
+[**Watch the full demo** · 6 min 09 s · MP4](https://raw.githubusercontent.com/xiboli/OpenGigaFlowBench2DriveResults/main/media/bench2drive-demo.mp4)
+
+The left panel shows the route from above. The right panel follows the agent through traffic. This recording comes from a separate evaluation session. The scores below come from [result.json](result.json).
+
 ## Run the evaluation
 
 The [launcher](run.sh) uses the bundled [OpenGigaFlow agent](OpenGigaFlow/opengigaflow/ocean/cosim/carla/bench2drive_agent.py), [Bench2Drive evaluator](Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py) and [11 routes](routes11.xml). The route definitions match the selected XML after whitespace normalization and follow the order in [result.json](result.json). A new run drives all 11 routes unless you interrupt it. The published score includes a manual interruption on route 24795.
