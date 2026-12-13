@@ -10,7 +10,7 @@ This exploratory run covers 11 of the 38 routes in `bench2driveSelected.xml`. Th
 
 [![CARLA aerial view and chase camera in Town05](docs/bench2drive-preview.jpg)](https://xiboli.github.io/OpenGigaFlowBench2DriveResults/)
 
-[**Watch the full demo** · 6 min 09 s · MP4](https://xiboli.github.io/OpenGigaFlowBench2DriveResults/)
+[**Watch the demo** · 5 min 43 s · MP4](https://xiboli.github.io/OpenGigaFlowBench2DriveResults/)
 
 The left panel shows the route from above. The right panel follows the agent through traffic. This recording comes from a separate evaluation session. The scores below come from [result.json](result.json).
 
