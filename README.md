@@ -1,6 +1,16 @@
-# OpenGigaFlow on 11 selected Bench2Drive routes
+# OpenGigaFlow on Bench2Drive
 
 *Co-created with Cursor and ChatGPT 6.3 Astra.*
+
+## 220-route evaluation
+
+OpenGigaFlow completed **183 of 220 routes** across 12 towns in CARLA 0.9.15 on the MAP track. The mean driving score was **84.09/100** and mean route completion was **91.19%**. These figures include 30 manual interruptions and seven other failed routes.
+
+[Results by town and route](results/bench2drive220/README.md) · [Sanitized results JSON](results/bench2drive220/result.json)
+
+## Earlier evaluation on 11 selected routes
+
+The bundled launcher, source snapshots and root-level `result.json` cover this earlier run.
 
 **13 December 2026 · CARLA 0.9.15 · MAP track · Local evaluation**
 
@@ -16,7 +26,7 @@ This exploratory run covers 11 of the 38 routes in `bench2driveSelected.xml`. Th
 
 The left panel shows the route from above. The right panel follows the agent through traffic. This recording comes from a separate evaluation session. The scores below come from [result.json](result.json).
 
-## Run the evaluation
+## Run the 11-route evaluation
 
 The [launcher](run.sh) uses the bundled [OpenGigaFlow agent](OpenGigaFlow/opengigaflow/ocean/cosim/carla/bench2drive_agent.py), [Bench2Drive evaluator](Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py) and [11 routes](routes11.xml). The route definitions match the selected XML after whitespace normalization and follow the order in [result.json](result.json). A new run drives all 11 routes unless you interrupt it. The published score includes a manual interruption on route 24795.
 
@@ -81,7 +91,7 @@ See the [OpenGigaFlow license](OpenGigaFlow/LICENSE), [Bench2Drive license](Benc
 
 The vehicle hit a traffic warning prop in Town04. The operator then interrupted the route at 33.88% completion. Its penalty factor of 0.65 reduced the driving score to 22.022. The next map load stalled. After a fix to isolate CARLA from terminal interrupts and detach camera and sensor streams before changing maps, the evaluation resumed at route 25955. All four earlier records were preserved. The remaining seven routes completed.
 
-## Results in run order
+## Results for the 11 selected routes
 
 | Route | Town | Scenario | Outcome | Completion (%) | Penalty factor | Driving score | Min. speed events |
 |---|---|---|---|---:|---:|---:|---:|
@@ -101,7 +111,7 @@ The vehicle hit a traffic warning prop in Town04. The operator then interrupted 
 
 All 11 routes recorded minimum-speed infractions, totaling 198 entries in the route records. The ten completed routes retained penalty factors of 1.00 despite these events. A score of 100 therefore does not imply that every driving criterion passed. The evaluator recorded one collision with a static object and no collisions with vehicles or pedestrians.
 
-## Run details
+## Details of the 11-route run
 
 - One repetition per route, 20 Hz simulation, checkpoint `opengigaflow_v_1_0_0_seed_1000/final_model.pt`.
 - The local MAP agent used a launch assist. Its default settings apply 0.35 throttle below 3 m/s during the first eight seconds of driving while retaining policy steering.
