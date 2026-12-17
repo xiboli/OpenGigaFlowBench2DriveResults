@@ -1,18 +1,286 @@
 # OpenGigaFlow on Bench2Drive
 
-**220 routes · 12 towns · CARLA 0.9.15 · MAP track**
+**220 routes · 44 scenario types · 12 towns · CARLA 0.9.15 · MAP track**
 
-The evaluator recorded all 220 routes in `bench2drive220.xml` with one repetition per route. The agent completed **183 routes**. The averages below include **30 manual interruptions** and seven other failures. This local run used simulator state and should be interpreted separately from camera-only leaderboard entries.
+> [!IMPORTANT]
+> **⭐ OpenGigaFlow · Local evaluation**<br>
+> **84.09 driving score** · **61.36% success rate** · **91.19% mean route completion**<br>
+> This agent uses simulator ground truth. See the [comparison with other privileged methods](#privileged-methods).
+
+[Five abilities](#five-abilities) · [Leaderboard](#leaderboard) · [Towns](#results-by-town) · [All routes](#individual-routes) · [Results JSON](result.json)
+
+The evaluator saved one result per route in `bench2drive220.xml`. Of the 183 completed routes, **135 met the success criterion**. The other 48 completed with at least one counted infraction. The overall scores include all 30 manual interruptions and seven other failures.
+
+## Five abilities
+
+Each score is a percentage. The mean gives each of the five abilities equal weight. Both rows use the **same 220 route records**. The scorer version changes how Traffic Sign is counted.
+
+| Model | Scorer | Merging | Overtaking | Emergency Brake | Give Way | Traffic Sign | Mean ↑ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **OpenGigaFlow** | v0.0.3 | 45.00 | 46.67 | 88.33 | 50.00 | 80.53 | **62.11** |
+| **OpenGigaFlow** | v0.0.4 | 45.00 | 46.67 | 88.33 | 50.00 | 91.58 | **64.32** |
+
+Emergency Brake was the strongest of the four abilities scored purely by route success, with **53/60** successes. Merging had the lowest rate at **36/80**, including 20 manual interruptions. Give Way covered only 10 routes.
+
+| Ability | What the scenarios test | Routes | Interrupted | Scoring detail |
+| --- | --- | ---: | ---: | --- |
+| Merging | Entering traffic, lane changes, turns and highway exits | 80 | 20 | 36/80 successes |
+| Overtaking | Passing parked vehicles, roadworks and other obstacles | 45 | 8 | 21/45 successes |
+| Emergency Brake | Responding to sudden hazards, crossings and blocked intersections | 60 | 2 | 53/60 successes |
+| Give Way | Yielding to emergency vehicles and traffic crossing into the lane | 10 | 0 | 5/10 successes |
+| Traffic Sign | Observing traffic lights and stop signs at junctions | 95 | 10 | 66 route successes and 87 junction passes |
+
+**Scoring rules.** The [Bench2Drive success criterion](https://github.com/Thinklab-SJTU/Bench2Drive/blob/2645714eb1f3a100217928dd113093cae0779f36/tools/merge_route_json.py) requires a `Completed` or `Perfect` status and no infractions except minimum-speed events. Some scenarios belong to multiple abilities, so their route counts overlap.
+
+**Traffic Sign.** A junction pass requires progress beyond the first junction waypoint plus eight samples on the 1 m route trace, with neither a red-light nor a stop-sign infraction. We reconstructed the traces from the [route definitions](../../Bench2Drive/leaderboard/data/bench2drive220.xml) and CARLA 0.9.15 OpenDRIVE maps.
+
+- [v0.0.3](https://github.com/Thinklab-SJTU/Bench2Drive/blob/2645714eb1f3a100217928dd113093cae0779f36/tools/ability_benchmark.py) counts route success and junction passage separately. Together they yield **153/190 checks**.
+- [v0.0.4](https://github.com/Thinklab-SJTU/Bench2Drive/blob/55831bf43c8097404157753afb21990a192c7a6d/tools/ability_benchmark.py) credits each route at most once. The 66 successful routes and 21 additional junction passes yield **87/95 routes**.
+
+### Scenario breakdown
+
+Expand any ability for its individual scenario types. Each scenario type appears on five routes.
+
+<details>
+<summary><strong>Merging</strong> · 16 scenario types</summary>
+
+| Scenario | Successes | Interrupted | Ability (%) ↑ |
+| --- | ---: | ---: | ---: |
+| `CrossingBicycleFlow` | 5/5 | 0 | 100.00 |
+| `EnterActorFlow` | 2/5 | 2 | 40.00 |
+| `HighwayCutIn` | 5/5 | 0 | 100.00 |
+| `HighwayExit` | 2/5 | 2 | 40.00 |
+| `InterurbanActorFlow` | 0/5 | 2 | 0.00 |
+| `InterurbanAdvancedActorFlow` | 2/5 | 0 | 40.00 |
+| `MergerIntoSlowTraffic` | 1/5 | 1 | 20.00 |
+| `MergerIntoSlowTrafficV2` | 3/5 | 2 | 60.00 |
+| `NonSignalizedJunctionLeftTurn` | 4/5 | 1 | 80.00 |
+| `NonSignalizedJunctionLeftTurnEnterFlow` | 1/5 | 0 | 20.00 |
+| `NonSignalizedJunctionRightTurn` | 1/5 | 3 | 20.00 |
+| `ParkingExit` | 0/5 | 5 | 0.00 |
+| `SequentialLaneChange` | 5/5 | 0 | 100.00 |
+| `SignalizedJunctionLeftTurn` | 2/5 | 0 | 40.00 |
+| `SignalizedJunctionLeftTurnEnterFlow` | 2/5 | 0 | 40.00 |
+| `SignalizedJunctionRightTurn` | 1/5 | 2 | 20.00 |
+
+</details>
+
+<details>
+<summary><strong>Overtaking</strong> · 9 scenario types</summary>
+
+| Scenario | Successes | Interrupted | Ability (%) ↑ |
+| --- | ---: | ---: | ---: |
+| `Accident` | 5/5 | 0 | 100.00 |
+| `AccidentTwoWays` | 0/5 | 0 | 0.00 |
+| `ConstructionObstacle` | 0/5 | 3 | 0.00 |
+| `ConstructionObstacleTwoWays` | 0/5 | 5 | 0.00 |
+| `HazardAtSideLane` | 4/5 | 0 | 80.00 |
+| `HazardAtSideLaneTwoWays` | 3/5 | 0 | 60.00 |
+| `ParkedObstacle` | 3/5 | 0 | 60.00 |
+| `ParkedObstacleTwoWays` | 3/5 | 0 | 60.00 |
+| `VehicleOpensDoorTwoWays` | 3/5 | 0 | 60.00 |
+
+</details>
+
+<details>
+<summary><strong>Emergency Brake</strong> · 12 scenario types</summary>
+
+| Scenario | Successes | Interrupted | Ability (%) ↑ |
+| --- | ---: | ---: | ---: |
+| `BlockedIntersection` | 5/5 | 0 | 100.00 |
+| `ControlLoss` | 5/5 | 0 | 100.00 |
+| `DynamicObjectCrossing` | 5/5 | 0 | 100.00 |
+| `HardBreakRoute` | 4/5 | 0 | 80.00 |
+| `OppositeVehicleRunningRedLight` | 3/5 | 2 | 60.00 |
+| `OppositeVehicleTakingPriority` | 5/5 | 0 | 100.00 |
+| `ParkingCrossingPedestrian` | 2/5 | 0 | 40.00 |
+| `ParkingCutIn` | 5/5 | 0 | 100.00 |
+| `PedestrianCrossing` | 5/5 | 0 | 100.00 |
+| `StaticCutIn` | 4/5 | 0 | 80.00 |
+| `VehicleTurningRoute` | 5/5 | 0 | 100.00 |
+| `VehicleTurningRoutePedestrian` | 5/5 | 0 | 100.00 |
+
+</details>
+
+<details>
+<summary><strong>Give Way</strong> · 2 scenario types</summary>
+
+| Scenario | Successes | Interrupted | Ability (%) ↑ |
+| --- | ---: | ---: | ---: |
+| `InvadingTurn` | 5/5 | 0 | 100.00 |
+| `YieldToEmergencyVehicle` | 0/5 | 0 | 0.00 |
+
+</details>
+
+<details>
+<summary><strong>Traffic Sign</strong> · 19 scenario types</summary>
+
+| Scenario | Route successes | Junction passes | v0.0.3 checks | v0.0.4 routes |
+| --- | ---: | ---: | ---: | ---: |
+| `BlockedIntersection` | 5/5 | 5/5 | 10/10 | 5/5 |
+| `CrossingBicycleFlow` | 5/5 | 5/5 | 10/10 | 5/5 |
+| `EnterActorFlow` | 2/5 | 4/5 | 6/10 | 4/5 |
+| `NonSignalizedJunctionLeftTurn` | 4/5 | 4/5 | 8/10 | 4/5 |
+| `NonSignalizedJunctionLeftTurnEnterFlow` | 1/5 | 5/5 | 6/10 | 5/5 |
+| `NonSignalizedJunctionRightTurn` | 1/5 | 4/5 | 5/10 | 4/5 |
+| `OppositeVehicleRunningRedLight` | 3/5 | 4/5 | 7/10 | 4/5 |
+| `OppositeVehicleTakingPriority` | 5/5 | 5/5 | 10/10 | 5/5 |
+| `PedestrianCrossing` | 5/5 | 5/5 | 10/10 | 5/5 |
+| `SignalizedJunctionLeftTurn` | 2/5 | 5/5 | 7/10 | 5/5 |
+| `SignalizedJunctionLeftTurnEnterFlow` | 2/5 | 5/5 | 7/10 | 5/5 |
+| `SignalizedJunctionRightTurn` | 1/5 | 5/5 | 6/10 | 5/5 |
+| `T_Junction` | 4/5 | 5/5 | 9/10 | 5/5 |
+| `VanillaNonSignalizedTurn` | 5/5 | 5/5 | 10/10 | 5/5 |
+| `VanillaNonSignalizedTurnEncounterStopsign` | 2/5 | 2/5 | 4/10 | 2/5 |
+| `VanillaSignalizedTurnEncounterGreenLight` | 5/5 | 5/5 | 10/10 | 5/5 |
+| `VanillaSignalizedTurnEncounterRedLight` | 4/5 | 4/5 | 8/10 | 4/5 |
+| `VehicleTurningRoute` | 5/5 | 5/5 | 10/10 | 5/5 |
+| `VehicleTurningRoutePedestrian` | 5/5 | 5/5 | 10/10 | 5/5 |
+
+</details>
+
+## Leaderboard
+
+[autonomousvision/Bench2Drive-Leaderboard](https://github.com/autonomousvision/Bench2Drive-Leaderboard) · [11 December 2026 snapshot](https://github.com/autonomousvision/Bench2Drive-Leaderboard/blob/7a41bfb4a31a780e32555943d80366e2ca6f3e72/README.md)
+
+The snapshot lists **114 methods** with self-reported Bench2Drive v0.0.3 results. We show them in descending driving score within the source's two groups. Each method links to its paper. Training data, expert policies and compute vary across methods. The source supplies overall scores only, so the five-ability breakdown above covers OpenGigaFlow alone.
+
+**DS** is mean driving score. **SR** is the percentage of successful routes. Higher is better for both. A dash indicates missing information.
+
+### Privileged methods
+
+These methods receive ground-truth perception. The starred row adds our local MAP evaluation for comparison. It has no official leaderboard rank.
+
+| Method | DS ↑ | SR (%) ↑ | Year | Venue |
+| --- | ---: | ---: | ---: | --- |
+| [PDM-Lite](https://arxiv.org/abs/2312.14150) | 97.02 | 92.27 | 2024 | ECCV |
+| [LEAD](https://arxiv.org/abs/2512.20563) | 96.78 | 96.59 | 2026 | CVPR |
+| [Think2Drive](https://arxiv.org/abs/2402.16720) | 91.85 | 85.41 | 2024 | ECCV |
+| **⭐ OpenGigaFlow** | **84.09** | **61.36** | **2026** | **Local MAP run** |
+
+### Other methods
+
+| Method | DS ↑ | SR (%) ↑ | Year | Venue |
+| --- | ---: | ---: | ---: | --- |
+| [ActionTTT](https://arxiv.org/abs/2612.11112) | 97.07 | 89.60 | 2026 | — |
+| [DRIFT](https://arxiv.org/abs/2611.24719) | 97.03 | 89.39 | 2026 | — |
+| [TFv6+ScaleDrive](https://arxiv.org/abs/2611.02853) | 96.65 | 90.45 | 2026 | — |
+| [BridgeDrive (LEAD)](https://arxiv.org/abs/2509.23589v4) | 96.34 | 89.25 | 2026 | ICLR |
+| [TFv6](https://arxiv.org/abs/2512.20563) | 95.28 | 86.81 | 2026 | CVPR |
+| [LinkVLA](https://arxiv.org/abs/2603.01441) | 91.01 | 74.55 | 2026 | — |
+| [SteerVLA](https://arxiv.org/abs/2602.08440) | 91.00 | — | 2026 | — |
+| [FIVE-VLA](https://arxiv.org/abs/2609.18623) | 90.95 | 77.27 | 2026 | — |
+| [BLUE](https://arxiv.org/abs/2606.08684) | 90.58 | 76.18 | 2026 | EMNLP |
+| [RoG-DAgger](https://arxiv.org/abs/2608.24525) | 90.34 | 73.51 | 2026 | — |
+| [TakeVLA](https://arxiv.org/abs/2603.14972) | 89.72 | 73.73 | 2026 | — |
+| [AutoMoT](https://arxiv.org/abs/2603.14851) | 89.42 | 74.09 | 2026 | ICML |
+| [SparseDriveV2](https://arxiv.org/abs/2603.29163) | 89.15 | 70.00 | 2026 | — |
+| [VLADriver-RAG](https://arxiv.org/abs/2605.08133) | 89.12 | 70.42 | 2026 | — |
+| [AlignDrive](https://arxiv.org/abs/2601.01762) | 89.07 | 73.18 | 2026 | — |
+| [PersonaDrive](https://arxiv.org/abs/2606.12616) | 88.95 | 72.29 | 2026 | — |
+| [VECTOR-DRIVE](https://arxiv.org/abs/2605.08830) | 88.91 | 71.82 | 2026 | — |
+| [GraphPilot](https://arxiv.org/abs/2511.11266) | 88.89 | 72.73 | 2025 | — |
+| [DRiF](https://arxiv.org/abs/2609.10377) | 88.78 | 75.91 | 2026 | — |
+| [KnowVal](https://arxiv.org/abs/2512.20299) | 88.42 | 69.03 | 2025 | — |
+| [DynVLA](https://arxiv.org/abs/2603.11041) | 88.34 | 72.73 | 2026 | — |
+| [RaWMPC](https://arxiv.org/abs/2602.23259) | 88.31 | 70.48 | 2026 | — |
+| [MAPLE](https://arxiv.org/abs/2605.14201) | 88.30 | 70.50 | 2026 | — |
+| [BevAD](https://arxiv.org/abs/2603.15185) | 88.11 | 72.73 | 2026 | CVPRF |
+| [CriticVLA](https://arxiv.org/abs/2604.27366) | 88.02 | 73.33 | 2026 | — |
+| [CaAD](https://arxiv.org/abs/2605.13646) | 87.53 | 71.81 | 2026 | — |
+| [UniTeD](https://arxiv.org/abs/2606.25736) | 87.30 | 70.00 | 2026 | — |
+| [LCS](https://arxiv.org/abs/2608.00237) | 87.18 | 71.16 | 2026 | — |
+| [DiffRefiner](https://arxiv.org/abs/2511.17150) | 87.10 | 71.40 | 2025 | — |
+| [BridgeDrive](https://arxiv.org/abs/2509.23589) | 86.87 | 72.27 | 2026 | ICLR |
+| [HiP-AD](https://arxiv.org/abs/2503.08612) | 86.77 | 69.09 | 2025 | ICCV |
+| [DeLL](https://arxiv.org/abs/2603.14354) | 86.66 | 68.63 | 2026 | — |
+| [R2SE](https://arxiv.org/abs/2506.09800) | 86.28 | 69.54 | 2026 | PAMI |
+| [SimLingo](https://arxiv.org/abs/2503.09594) | 85.07 | 67.27 | 2025 | CVPR |
+| [TF++](https://arxiv.org/abs/2412.09602) | 84.21 | 67.27 | 2024 | — |
+| [Crisp-Drive](https://arxiv.org/abs/2609.03225) | 84.12 | 63.21 | 2026 | — |
+| [TFM+void](https://doi.org/10.5324/zpjv0r03) | 83.69 | 64.85 | 2025 | NIK |
+| [DMW](https://arxiv.org/abs/2603.25740https://arxiv.org/abs/2603.25740) | 82.72 | 71.56 | 2026 | CVPR |
+| [GeRo](https://arxiv.org/abs/2601.11475) | 81.90 | 60.10 | 2026 | — |
+| [Cot4AD-CoT](https://arxiv.org/abs/2511.22532) | 81.22 | 55.78 | 2025 | — |
+| [Orion-Lite](https://arxiv.org/abs/2604.08266) | 80.57 | 55.45 | 2026 | CVPRW |
+| [DriveStack-VLA](https://arxiv.org/abs/2606.24051) | 79.49 | 56.36 | 2026 | — |
+| [UniDrive-WM](https://arxiv.org/abs/2601.04453) | 79.22 | 56.36 | 2026 | — |
+| [GaussianFusion](https://arxiv.org/abs/2506.00034) | 79.10 | 54.40 | 2025 | NeurIPS |
+| [VLGA](https://arxiv.org/abs/2606.12396) | 79.08 | 52.73 | 2026 | — |
+| [AutoVLA](https://arxiv.org/abs/2506.13757) | 78.84 | 57.73 | 2025 | NeurIPS |
+| [MomADv2](https://arxiv.org/abs/2608.23405) | 78.82 | 46.50 | 2026 | — |
+| [UniDriveVLA](https://arxiv.org/abs/2604.02190) | 78.73 | 51.82 | 2026 | — |
+| [PerlAD](https://arxiv.org/abs/2603.14908) | 78.70 | 57.27 | 2026 | RA-L |
+| [Expert-VADv2](https://arxiv.org/abs/2511.11740) | 78.18 | 58.34 | 2026 | AAAI |
+| [PGS](https://openreview.net/forum?id=PZqII8EoFG&referrer=%5Bthe%20profile%20of%20Yi%20Huang%5D(%2Fprofile%3Fid%3D~Yi_Huang20)) | 78.08 | 48.64 | 2025 | NeurIPS |
+| [MindDrive](https://arxiv.org/abs/2512.13636) | 78.04 | 55.09 | 2025 | CVPR |
+| [SpaceDrive+](https://arxiv.org/abs/2512.10719) | 78.02 | 55.11 | 2025 | CVPR |
+| [ORION](https://arxiv.org/abs/2503.19755) | 77.74 | 54.62 | 2025 | ICCV |
+| [DiffusionDrive-temp](https://arxiv.org/abs/2411.15139) | 77.68 | 52.72 | 2025 | CVPR |
+| [GuideFlow](https://arxiv.org/abs/2511.18729) | 75.21 | 51.36 | 2025 | — |
+| [ETA](https://arxiv.org/abs/2506.07725) | 74.33 | 48.33 | 2025 | ICCV |
+| [DriveMoE](https://arxiv.org/abs/2505.16278) | 74.22 | 48.64 | 2025 | — |
+| [Hydra-NeXt](https://arxiv.org/abs/2503.12030) | 73.86 | 50.00 | 2025 | ICCV |
+| [VL](https://arxiv.org/abs/2406.01544) | 73.29 | 65.44 | 2025 | ICRA |
+| [TakeAD](https://arxiv.org/abs/2512.17370) | 71.39 | 40.83 | 2025 | RA-L |
+| [ReCogDrive](https://arxiv.org/abs/2506.08052) | 71.36 | 45.45 | 2025 | — |
+| [Raw2Drive](https://arxiv.org/abs/2505.16394) | 71.36 | 50.24 | 2025 | NeurIPS |
+| [CRAFT](https://arxiv.org/abs/2605.04470) | 71.10 | 50.45 | 2026 | — |
+| [SoAD](https://ieeexplore.ieee.org/abstract/document/11516327) | 70.47 | 41.36 | 2026 | SMC |
+| [DIVER](https://arxiv.org/abs/2507.04049) | 68.90 | 36.75 | 2025 | — |
+| [OAIAD](https://www.mdpi.com/2075-1702/13/10/965) | 68.73 | 48.86 | 2025 | Machines |
+| [DiffAD](https://arxiv.org/abs/2503.12170) | 67.92 | 38.64 | 2025 | — |
+| [Diffusion-Phy](https://www.sciencedirect.com/science/article/pii/S0031320326000245) | 67.49 | 36.51 | 2026 | PR |
+| [SNG](https://zhihua-hua.github.io/NavigationDrive-web/static/NavigationDrive.pdf) | 67.17 | 35.90 | 2025 | — |
+| [DriveMamba](https://arxiv.org/abs/2602.13301) | 66.82 | 37.73 | 2026 | ICLR |
+| [SafeDrive](https://spa-junghokim.github.io/SafeDrive-Page/) | 66.77 | 42.40 | 2026 | CVPR |
+| [CAPS](https://arxiv.org/abs/2503.01650) | 66.76 | 52.87 | 2025 | — |
+| [RAP-ResNet](https://arxiv.org/abs/2510.04333) | 66.42 | 37.27 | 2026 | ICLR |
+| [VDRive](https://arxiv.org/abs/2510.15446) | 66.25 | 50.51 | 2025 | — |
+| [HiPro-AD](https://www.mdpi.com/1424-8220/26/1/185) | 65.48 | 37.31 | 2025 | Sensors |
+| [MindDriver](https://arxiv.org/abs/2602.21952) | 65.48 | 39.55 | 2026 | — |
+| [GEMINUS](https://arxiv.org/abs/2507.14456) | 65.39 | 37.73 | 2025 | — |
+| [StuckSolver](https://arxiv.org/abs/2510.26023) | 65.23 | 36.32 | 2025 | — |
+| [iPad](https://arxiv.org/abs/2505.15111) | 65.02 | 35.91 | 2025 | — |
+| [Drive-JEPA](https://arxiv.org/abs/2601.22032) | 64.52 | 36.82 | 2026 | — |
+| [DriveAdapter](https://arxiv.org/abs/2308.00398) | 64.22 | 33.08 | 2023 | ICCV |
+| [VeteranAD](https://arxiv.org/abs/2508.11488) | 64.22 | 33.85 | 2025 | — |
+| [ReasonPlan](https://arxiv.org/abs/2503.07656) | 64.01 | 34.55 | 2025 | CoRL |
+| [DriveTransformer-L.](https://arxiv.org/abs/2503.07656) | 63.46 | 35.01 | 2025 | ICLR |
+| [ThinkTwice](https://arxiv.org/abs/2305.06242) | 62.44 | 31.23 | 2022 | CVPR |
+| [DriveDPO](https://arxiv.org/abs/2509.17940) | 62.02 | 30.62 | 2025 | NeurIPS |
+| [WoTE](https://arxiv.org/abs/2504.01941) | 61.71 | 31.36 | 2025 | ICCV |
+| [DrivoR](https://arxiv.org/abs/2601.05083) | 61.00 | 30.50 | 2026 | CVPR |
+| [SeerDrive](https://arxiv.org/abs/2510.11092) | 58.32 | 30.17 | 2025 | NeurIPS |
+| [SpaRC-AD](https://arxiv.org/abs/2508.10567) | 55.60 | 30.00 | 2025 | Workshop |
+| [IRL-VLA-RL](https://openaccess.thecvf.com/content/CVPR2026F/papers/Jiang_IRL-VLA_Vision-Language-Action_Training_via_Reward_World_Model_CVPRF_2026_paper.pdf) | 55.36 | 28.24 | 2026 | CVPRF |
+| [DiFSD](https://arxiv.org/abs/2409.09777) | 52.02 | 21.00 | 2024 | — |
+| [X-Driver](https://arxiv.org/abs/2505.05098) | 51.70 | 18.10 | 2025 | — |
+| [E³AD](https://arxiv.org/abs/2511.01334) | 50.07 | 20.12 | 2025 | NeurIPS |
+| [BridgeAD](https://arxiv.org/abs/2503.14182) | 50.06 | 22.73 | 2025 | CVPR |
+| [CausalVAD](https://arxiv.org/abs/2603.18561) | 49.83 | 19.42 | 2026 | CVPR |
+| [AdaptiveAD](https://arxiv.org/abs/2511.13079) | 49.47 | 19.23 | 2025 | — |
+| [CogAD](https://arxiv.org/abs/2505.21581) | 48.30 | 24.00 | 2025 | — |
+| [MomAD](https://arxiv.org/abs/2503.03125) | 47.91 | 18.11 | 2025 | CVPR |
+| [UniAD](https://arxiv.org/abs/2212.10156) | 45.81 | 16.36 | 2023 | CVPR |
+| [FocalAD](https://arxiv.org/abs/2506.11419) | 45.77 | 17.30 | 2025 | — |
+| [FUMP](https://arxiv.org/abs/2504.12667) | 45.67 | 16.36 | 2025 | — |
+| [Dual-AEB](https://arxiv.org/abs/2410.08616) | 45.23 | 10.00 | 2025 | ICRA |
+| [GenAD](https://arxiv.org/abs/2403.09630) | 44.81 | 15.90 | 2024 | ECCV |
+| [SparseDrive](https://arxiv.org/abs/2405.19620) | 44.54 | 16.71 | 2025 | ICRA |
+| [VAD](https://arxiv.org/abs/2303.12077) | 42.35 | 15.00 | 2023 | ICCV |
+| [ReAL-AD](https://arxiv.org/abs/2507.12499) | 41.17 | 11.36 | 2025 | ICCV |
+| [TCP](https://arxiv.org/abs/2206.08129) | 40.70 | 15.00 | 2022 | NeurIPS |
+| [MemoryDrivoR](https://arxiv.org/abs/2608.31029) | 37.40 | 9.50 | 2026 | — |
+| [AD-MLP](https://arxiv.org/abs/2305.10430) | 18.05 | 0.00 | 2023 | — |
+
+## Route outcomes
 
 | Metric | Mean across 220 routes |
 | --- | ---: |
 | Driving score | 84.085892 / 100 |
 | Route completion | 91.189318% |
 | Infraction penalty factor | 0.908819 |
-
-[Download the sanitized evaluator results](result.json)
-
-## Route outcomes
 
 | Outcome | Routes |
 | --- | ---: |
